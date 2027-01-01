@@ -15,7 +15,7 @@ case "$(uname -s)" in
   MINGW* | MSYS* | CYGWIN*)
     app="${1:-target/release/fluidmileage.exe}"
     # The driver must be the same version as the web view that Windows gives to apps.
-    v="$(ls "/c/Program Files (x86)/Microsoft/EdgeWebView/Application" | grep -E '^[0-9.]+$' | sort -V | tail -1)"
+    v="$(find '/c/Program Files (x86)/Microsoft/EdgeWebView/Application' -maxdepth 1 -name '[0-9]*' -printf '%f\n' | sort -V | tail -1)"
     d="target/edgedriver-$v"
     [ -f "$d/msedgedriver.exe" ] || { mkdir -p "$d"; curl -fsSL "https://msedgedriver.microsoft.com/$v/edgedriver_win64.zip" -o "$d/d.zip"; (cd "$d" && 7z x -y d.zip >/dev/null); }
     node scripts/test-desktop.mjs "$app" "$(cygpath -w "$PWD/$d/msedgedriver.exe")" ;;
