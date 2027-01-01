@@ -11,7 +11,7 @@ runs:
         components: "rustfmt, clippy"
         targets: ${{ inputs.android == 'true' && 'aarch64-linux-android,armv7-linux-androideabi,i686-linux-android,x86_64-linux-android' || '' }}
     - uses: Swatinem/rust-cache@v2
-      with: { shared-key: "${{ runner.os }}-${{ runner.arch }}-${{ inputs.android }}" }
+      with: { shared-key: "${{ runner.os }}-${{ runner.arch }}-${{ inputs.android }}", cache-on-failure: true }
     - if: inputs.desktop-deps == 'true' && runner.os == 'Linux'
       shell: bash
       run: |
