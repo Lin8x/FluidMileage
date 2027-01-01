@@ -1,9 +1,9 @@
 {
   "artifact": "https://claude.ai/artifact/NffHoVBgLbNVCk8uHsuSnD",
   "status": "approved",
-  "approved": "2027-01-01",
+  "approved_on": "2027-01-01",
   "version": 5,
-  "commit": null,
+  "commit": "b2bcb28",
   "sources": [
     "web/src/App.svelte",
     "web/src/pages/*.svelte",
@@ -12,5 +12,6 @@
     "web/src/app.css"
   ],
   "notes": "Days, Totals, Places and Settings for someone who is not good with computers. The day sums itself up and exports in one tap. Home and work asked in setup; each direction counts or not. Money is off unless asked for. Companies own places; places, drives and tickets have numbers. Parking is off until turned on. Made-up data; the map and exchange rates are samples. Icon: Dial. FluidMileage-real-location.html is built by build-live.py: open it in a browser to use the device's real location and real address search (Photon demo server, trial use only).",
-  "superseded_by": null
+  "superseded_by": null,
+  "checked_at": "9293a543ce7a8020e2ab0b69a5a7bc2ac3abf2e6"
 }

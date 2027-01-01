@@ -3,7 +3,7 @@
 # reminder and a restart. Takes about ten minutes, because the app waits to be sure a drive ended.
 #   scripts/test-android.sh [--no-build]   (Needs an emulator; a real phone can't be told where it is.)
 source "$(dirname "$0")/lib.sh"
-need node adb
+need node keytool
 apk=target/FluidMileage-test.apk
 if [ "${1:-}" != --no-build ]; then
   [ -d apps/desktop/src-tauri/gen/android ] || tauri android init --ci
@@ -17,6 +17,7 @@ if [ "${1:-}" != --no-build ]; then
   "$tools/apksigner" sign --ks "$ks" --ks-pass pass:testtest "$apk"
 fi
 if [ "${1:-}" = --build-only ]; then say "Built $apk"; exit 0; fi
+need adb
 adb uninstall io.github.lin8x.fluidmileage >/dev/null 2>&1 || true
 adb install "$apk"
 node scripts/test-android.mjs
