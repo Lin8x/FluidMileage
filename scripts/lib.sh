@@ -33,3 +33,9 @@ need() {
 need_web() {
   [ -d "$ROOT/web/node_modules" ] || die "Web dependencies are not installed. Run scripts/setup.sh."
 }
+# OpenSSL (inside the database) needs to be told where the Android NDK keeps this tool.
+if [ -n "${NDK_HOME:-}" ]; then
+  for d in "$NDK_HOME"/toolchains/llvm/prebuilt/*/bin; do
+    for t in aarch64_linux_android armv7_linux_androideabi i686_linux_android x86_64_linux_android; do export "RANLIB_$t=$d/llvm-ranlib"; done
+  done
+fi
