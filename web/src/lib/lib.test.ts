@@ -1,3 +1,4 @@
+import { known } from "./i18n";
 import { beforeEach, expect, test, vi } from "vitest";
 vi.hoisted(() => { Object.assign(globalThis, { window: globalThis, location: { search: "" }, localStorage: { getItem: () => null, setItem: () => {} } }); });
 import { add, between, plus } from "./dates";
@@ -56,4 +57,7 @@ test("drawing a route", () => {
   expect(p.map((x) => x.map((n) => +n.toFixed(3)))).toEqual([[38.5, -120.2], [40.7, -120.95], [43.252, -126.453]]);
   const v = fit(p, 400, 300)!;
   for (const q of p) { expect(v.x(q)).toBeGreaterThanOrEqual(0); expect(v.x(q)).toBeLessThanOrEqual(400); expect(v.y(q)).toBeGreaterThanOrEqual(0); expect(v.y(q)).toBeLessThanOrEqual(300); }
+});
+test("a computer with no language set still gets dates", () => {
+  expect([known("C"), known(""), known("POSIX"), known("de-DE")]).toEqual(["en-US", "en-US", "en-US", "de-DE"]);
 });
