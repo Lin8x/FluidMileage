@@ -85,7 +85,8 @@ try {
   ok(Math.abs(mi - 2.24) < 0.35, `its miles are right (${mi}, should be about 2.24)`);
   await sleep(1500); shot("drive");
   console.log("      " + (await text()).replace(/\n+/g, " | ").slice(0, 300) + " " + day);
-  // A reminder must ring with the app closed. Android may ring it some minutes late, so move the clock two hours on.
+  // A reminder must ring with the app closed. Move the clock two hours on so it is due at once.
+  // Android may still ring a reminder up to ten minutes late to save battery, so wait a little longer than that.
   adb("shell", "input", "keyevent", "KEYCODE_HOME");
   await sleep(1500);
   await shell("remind_at", { at: [Date.now() + 60000], title: "Time to send your miles", text: "Test", daily: false });
@@ -94,7 +95,7 @@ try {
   adb("root"); await sleep(3000); adb("wait-for-device");
   adb("shell", "settings", "put", "global", "auto_time", "0");
   adb("shell", "date", `@${Math.floor(Date.now() / 1000) + 7200}`);
-  await until("a reminder rings with the app closed", () => note().includes("Time to send your miles"), 120);
+  await until("a reminder rings with the app closed", () => note().includes("Time to send your miles"), 720);
   adb("shell", "am", "force-stop", APP);
   await start();
   ok((await core("totals", { a: "2000-01-01", b: "2100-01-01" })).all.n === 1, "the encrypted drives open again after a restart");
