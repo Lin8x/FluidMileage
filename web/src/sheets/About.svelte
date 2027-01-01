@@ -8,6 +8,8 @@
   import Btn from "../components/Btn.svelte";
   import Sheet from "../components/Sheet.svelte";
   import Switch from "../components/Switch.svelte";
+  // These ask for a password or can't be reached from inside the app.
+  const BY_HAND = ["nix", "flatpak", "snap", "chocolatey", "aur"];
   let ver = $state(""), auto = $state(prefs().auto), u = $state<Update | null>(null), pct = $state(-1), err = $state(""), sure = $state(false);
   onMount(async () => { if (inApp) ver = (await shell("install_info")).version; if (S.update) look(); });
   async function look() { err = ""; try { u = await check(); if (u.error) err = u.error; } catch (e) { err = String(e); } }
@@ -21,7 +23,7 @@
     <div>
       {#if u?.available}
         <div class="ready"><b>{t("Version {x} is ready", { x: u.version ?? "" })}</b>{#if u.notes}<span>{u.notes}</span>{/if}
-          {#if u.command}<span>{t("Type this in a terminal:")} <code>{u.command}</code></span><Btn g="copy" label={t("Copy")} onclick={() => copy(u!.command!, t("Copied"))} />
+          {#if u.command && BY_HAND.includes(u.method)}<span>{t("Type this in a terminal:")} <code>{u.command}</code></span><Btn g="copy" label={t("Copy")} onclick={() => copy(u!.command!, t("Copied"))} />
           {:else}<Btn c="p" label={pct >= 0 ? t("Getting it: {n}%", { n: Math.round(pct) }) : t("Update now")} busy={pct >= 0} onclick={go} />{/if}
         </div>
       {:else}<Btn c="w" label={u && !err ? t("You have the newest version") : t("Look for a new version")} onclick={look} />{/if}

@@ -50,6 +50,9 @@ android() {
   tauri android build --apk
   apk="$(ls apps/desktop/src-tauri/gen/android/app/build/outputs/apk/universal/release/*.apk | head -1)"
   cp "$apk" dist/FluidMileage.apk
+  # Android refuses an update whose number didn't go up, so make sure the version got in.
+  aapt="$(ls "$ANDROID_HOME"/build-tools/*/aapt2 | sort -V | tail -1)"
+  "$aapt" dump badging dist/FluidMileage.apk | grep -q "versionName='$VERSION'" || die "The APK doesn't have version $VERSION in it"
 }
 
 case "${1:-all}" in

@@ -5,6 +5,7 @@
     targetSdkVersion="36.0"
     mergedManifest="build/intermediates/merged_manifest/release/processReleaseManifest/AndroidManifest.xml"
     proguardFiles="build/intermediates/default_proguard_files/global/proguard-android-optimize.txt-9.5.2"
+    consumerProguardFiles="proguard-rules.pro"
     partialResultsDir="build/intermediates/lint_vital_partial_results/release/lintVitalAnalyzeRelease/out"
     desugaredMethodsFiles="/root/.gradle/caches/9.9.2/transforms/b37b75dd0f215304e5fba776245d55dc/transformed/D8BackportedDesugaredMethods.txt">
   <buildFeatures/>
