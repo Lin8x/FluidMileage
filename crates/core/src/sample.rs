@@ -18,9 +18,24 @@ const SITES: [(&str, &str, &str, &str, f64, f64); 10] = [
     ("Northbeam Depot", "Northbeam", "Warehouse", "200 Foundry Road", 41.8270, -93.8140),
 ];
 const DAYS: [&[(&str, usize, usize, &str, &str)]; 3] = [
-    &[("08:05", 0, 1, "", ""), ("08:50", 1, 2, "Boiler service", "NB-1042"), ("10:40", 2, 3, "New thermostat", "NB-1043"), ("13:10", 3, 4, "Site survey", "NB-1077"), ("15:05", 4, 5, "Lift inspection", "NB-1055"), ("16:35", 5, 1, "Back to the office", ""), ("17:20", 1, 0, "", "")],
+    &[
+        ("08:05", 0, 1, "", ""),
+        ("08:50", 1, 2, "Boiler service", "NB-1042"),
+        ("10:40", 2, 3, "New thermostat", "NB-1043"),
+        ("13:10", 3, 4, "Site survey", "NB-1077"),
+        ("15:05", 4, 5, "Lift inspection", "NB-1055"),
+        ("16:35", 5, 1, "Back to the office", ""),
+        ("17:20", 1, 0, "", ""),
+    ],
     &[("08:10", 0, 1, "", ""), ("09:05", 1, 6, "Panel replacement", "NB-1061"), ("12:20", 6, 7, "Pick up valves", "NB-1061"), ("14:05", 7, 1, "", ""), ("17:15", 1, 0, "", "")],
-    &[("08:02", 0, 1, "", ""), ("09:20", 1, 8, "Heating fault", "NB-1039"), ("11:40", 8, 9, "Return faulty pump", "NB-1039"), ("14:30", 9, 2, "Boiler service", "NB-1042"), ("16:10", 2, 1, "", ""), ("17:12", 1, 0, "", "")],
+    &[
+        ("08:02", 0, 1, "", ""),
+        ("09:20", 1, 8, "Heating fault", "NB-1039"),
+        ("11:40", 8, 9, "Return faulty pump", "NB-1039"),
+        ("14:30", 9, 2, "Boiler service", "NB-1042"),
+        ("16:10", 2, 1, "", ""),
+        ("17:12", 1, 0, "", ""),
+    ],
 ];
 
 /// Fills an empty database with about `drives` drives ending on `today`, and `extra` more places.

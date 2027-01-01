@@ -1,0 +1,17 @@
+[package]
+name = "fmnative"
+description = "FluidMileage phone parts: finding drives, the key store, files, reminders and updates"
+rust-version.workspace = true
+repository.workspace = true
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+links = "fmnative"
+
+[dependencies]
+tauri = "2"
+serde_json.workspace = true
+
+[build-dependencies]
+tauri-plugin = { version = "2", features = ["build"] }

@@ -1,0 +1,8 @@
+io.github.lin8x.fluidmileage.fmnative
+string fm_channel_remind
+string fm_channel_track
+string fm_driving
+string fm_looking
+string fm_no_gps
+string fm_ready
+xml fm_update_paths

@@ -1,0 +1,110 @@
+1<?xml version="1.0" encoding="utf-8"?>
+2<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+3    package="io.github.lin8x.fluidmileage.fmnative" >
+4
+5    <uses-sdk android:minSdkVersion="26" />
+5-->INJECTED
+5-->INJECTED
+6    <!-- Finding drives, also while the app is closed -->
+7    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+7-->/home/user/FluidMileage/apps/desktop/plugins/fmnative/android/src/main/AndroidManifest.xml:4:5-81
+7-->/home/user/FluidMileage/apps/desktop/plugins/fmnative/android/src/main/AndroidManifest.xml:4:22-78
+8    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+8-->/home/user/FluidMileage/apps/desktop/plugins/fmnative/android/src/main/AndroidManifest.xml:5:5-79
+8-->/home/user/FluidMileage/apps/desktop/plugins/fmnative/android/src/main/AndroidManifest.xml:5:22-76
+9    <uses-permission android:name="android.permission.ACCESS_BACKGROUND_LOCATION" />
+9-->/home/user/FluidMileage/apps/desktop/plugins/fmnative/android/src/main/AndroidManifest.xml:6:5-85
+9-->/home/user/FluidMileage/apps/desktop/plugins/fmnative/android/src/main/AndroidManifest.xml:6:22-82
+10    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+10-->/home/user/FluidMileage/apps/desktop/plugins/fmnative/android/src/main/AndroidManifest.xml:7:5-77
+10-->/home/user/FluidMileage/apps/desktop/plugins/fmnative/android/src/main/AndroidManifest.xml:7:22-74
+11    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_LOCATION" />
+11-->/home/user/FluidMileage/apps/desktop/plugins/fmnative/android/src/main/AndroidManifest.xml:8:5-86
+11-->/home/user/FluidMileage/apps/desktop/plugins/fmnative/android/src/main/AndroidManifest.xml:8:22-83
+12    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+12-->/home/user/FluidMileage/apps/desktop/plugins/fmnative/android/src/main/AndroidManifest.xml:9:5-81
+12-->/home/user/FluidMileage/apps/desktop/plugins/fmnative/android/src/main/AndroidManifest.xml:9:22-78
+13    <uses-permission android:name="android.permission.WAKE_LOCK" />
+13-->/home/user/FluidMileage/apps/desktop/plugins/fmnative/android/src/main/AndroidManifest.xml:10:5-68
+13-->/home/user/FluidMileage/apps/desktop/plugins/fmnative/android/src/main/AndroidManifest.xml:10:22-65
+14    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
+14-->/home/user/FluidMileage/apps/desktop/plugins/fmnative/android/src/main/AndroidManifest.xml:11:5-95
+14-->/home/user/FluidMileage/apps/desktop/plugins/fmnative/android/src/main/AndroidManifest.xml:11:22-92
+15    <!-- Reminders, and the sign that shows drives are being found -->
+16    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+16-->/home/user/FluidMileage/apps/desktop/plugins/fmnative/android/src/main/AndroidManifest.xml:13:5-77
+16-->/home/user/FluidMileage/apps/desktop/plugins/fmnative/android/src/main/AndroidManifest.xml:13:22-74
+17    <!-- Updates from GitHub -->
+18    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+18-->/home/user/FluidMileage/apps/desktop/plugins/fmnative/android/src/main/AndroidManifest.xml:15:5-83
+18-->/home/user/FluidMileage/apps/desktop/plugins/fmnative/android/src/main/AndroidManifest.xml:15:22-80
+19
+20    <uses-feature
+20-->/home/user/FluidMileage/apps/desktop/plugins/fmnative/android/src/main/AndroidManifest.xml:16:5-91
+21        android:name="android.hardware.location.gps"
+21-->/home/user/FluidMileage/apps/desktop/plugins/fmnative/android/src/main/AndroidManifest.xml:16:19-63
+22        android:required="false" />
+22-->/home/user/FluidMileage/apps/desktop/plugins/fmnative/android/src/main/AndroidManifest.xml:16:64-88
+23    <uses-feature
+23-->/home/user/FluidMileage/apps/desktop/plugins/fmnative/android/src/main/AndroidManifest.xml:17:5-87
+24        android:name="android.hardware.location"
+24-->/home/user/FluidMileage/apps/desktop/plugins/fmnative/android/src/main/AndroidManifest.xml:17:19-59
+25        android:required="false" />
+25-->/home/user/FluidMileage/apps/desktop/plugins/fmnative/android/src/main/AndroidManifest.xml:17:60-84
+26
+27    <application>
+27-->/home/user/FluidMileage/apps/desktop/plugins/fmnative/android/src/main/AndroidManifest.xml:18:5-38:19
+28        <service
+28-->/home/user/FluidMileage/apps/desktop/plugins/fmnative/android/src/main/AndroidManifest.xml:19:9-23:44
+29            android:name="io.github.lin8x.fluidmileage.fmnative.TrackService"
+29-->/home/user/FluidMileage/apps/desktop/plugins/fmnative/android/src/main/AndroidManifest.xml:20:13-78
+30            android:exported="false"
+30-->/home/user/FluidMileage/apps/desktop/plugins/fmnative/android/src/main/AndroidManifest.xml:21:13-37
+31            android:foregroundServiceType="location"
+31-->/home/user/FluidMileage/apps/desktop/plugins/fmnative/android/src/main/AndroidManifest.xml:22:13-53
+32            android:stopWithTask="false" />
+32-->/home/user/FluidMileage/apps/desktop/plugins/fmnative/android/src/main/AndroidManifest.xml:23:13-41
+33
+34        <receiver
+34-->/home/user/FluidMileage/apps/desktop/plugins/fmnative/android/src/main/AndroidManifest.xml:24:9-29:20
+35            android:name="io.github.lin8x.fluidmileage.fmnative.BootReceiver"
+35-->/home/user/FluidMileage/apps/desktop/plugins/fmnative/android/src/main/AndroidManifest.xml:24:19-84
+36            android:exported="false" >
+36-->/home/user/FluidMileage/apps/desktop/plugins/fmnative/android/src/main/AndroidManifest.xml:24:85-109
+37            <intent-filter>
+37-->/home/user/FluidMileage/apps/desktop/plugins/fmnative/android/src/main/AndroidManifest.xml:25:13-28:29
+38                <action android:name="android.intent.action.BOOT_COMPLETED" />
+38-->/home/user/FluidMileage/apps/desktop/plugins/fmnative/android/src/main/AndroidManifest.xml:26:17-79
+38-->/home/user/FluidMileage/apps/desktop/plugins/fmnative/android/src/main/AndroidManifest.xml:26:25-76
+39                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+39-->/home/user/FluidMileage/apps/desktop/plugins/fmnative/android/src/main/AndroidManifest.xml:27:17-84
+39-->/home/user/FluidMileage/apps/desktop/plugins/fmnative/android/src/main/AndroidManifest.xml:27:25-81
+40            </intent-filter>
+41        </receiver>
+42        <receiver
+42-->/home/user/FluidMileage/apps/desktop/plugins/fmnative/android/src/main/AndroidManifest.xml:30:9-114
+43            android:name="io.github.lin8x.fluidmileage.fmnative.RemindReceiver"
+43-->/home/user/FluidMileage/apps/desktop/plugins/fmnative/android/src/main/AndroidManifest.xml:30:19-86
+44            android:exported="false" />
+44-->/home/user/FluidMileage/apps/desktop/plugins/fmnative/android/src/main/AndroidManifest.xml:30:87-111
+45
+46        <provider
+46-->/home/user/FluidMileage/apps/desktop/plugins/fmnative/android/src/main/AndroidManifest.xml:31:9-37:20
+47            android:name="io.github.lin8x.fluidmileage.fmnative.UpdateFileProvider"
+47-->/home/user/FluidMileage/apps/desktop/plugins/fmnative/android/src/main/AndroidManifest.xml:32:13-84
+48            android:authorities="${applicationId}.fmupdates"
+48-->/home/user/FluidMileage/apps/desktop/plugins/fmnative/android/src/main/AndroidManifest.xml:33:13-61
+49            android:exported="false"
+49-->/home/user/FluidMileage/apps/desktop/plugins/fmnative/android/src/main/AndroidManifest.xml:34:13-37
+50            android:grantUriPermissions="true" >
+50-->/home/user/FluidMileage/apps/desktop/plugins/fmnative/android/src/main/AndroidManifest.xml:35:13-47
+51            <meta-data
+51-->/home/user/FluidMileage/apps/desktop/plugins/fmnative/android/src/main/AndroidManifest.xml:36:13-117
+52                android:name="android.support.FILE_PROVIDER_PATHS"
+52-->/home/user/FluidMileage/apps/desktop/plugins/fmnative/android/src/main/AndroidManifest.xml:36:24-74
+53                android:resource="@xml/fm_update_paths" />
+53-->/home/user/FluidMileage/apps/desktop/plugins/fmnative/android/src/main/AndroidManifest.xml:36:75-114
+54        </provider>
+55    </application>
+56
+57</manifest>

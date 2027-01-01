@@ -87,7 +87,12 @@ fn ods(tb: &Table) -> Res<Vec<u8>> {
 pub fn html_table(tb: &Table) -> String {
     let row = |r: &Vec<Cell>, tag: &str| format!("<tr>{}</tr>", r.iter().map(|c| format!("<{tag}>{}</{tag}>", x(&c.text()))).collect::<String>());
     let head: Vec<Cell> = tb.cols.iter().cloned().map(Cell::T).collect();
-    format!("<table><thead>{}</thead><tbody>{}{}</tbody></table>", row(&head, "th"), tb.rows.iter().map(|r| row(r, "td")).collect::<String>(), tb.total.as_ref().map(|r| row(r, "th")).unwrap_or_default())
+    format!(
+        "<table><thead>{}</thead><tbody>{}{}</tbody></table>",
+        row(&head, "th"),
+        tb.rows.iter().map(|r| row(r, "td")).collect::<String>(),
+        tb.total.as_ref().map(|r| row(r, "th")).unwrap_or_default()
+    )
 }
 fn html(tb: &Table, title: &str, money: bool) -> String {
     format!(
@@ -101,7 +106,18 @@ fn json_(tb: &Table) -> String {
     let l: Vec<Value> = tb
         .rows
         .iter()
-        .map(|r| Value::Object(tb.cols.iter().cloned().zip(r.iter().map(|c| match c { Cell::N(v) => json!(v), Cell::T(t) => json!(t) })).collect::<Map<_, _>>()))
+        .map(|r| {
+            Value::Object(
+                tb.cols
+                    .iter()
+                    .cloned()
+                    .zip(r.iter().map(|c| match c {
+                        Cell::N(v) => json!(v),
+                        Cell::T(t) => json!(t),
+                    }))
+                    .collect::<Map<_, _>>(),
+            )
+        })
         .collect();
     serde_json::to_string_pretty(&l).unwrap_or_default()
 }
@@ -123,10 +139,26 @@ fn maps(fmt: &str, l: &[Value], hide: bool) -> String {
     let l: Vec<(&Value, f64, f64)> = l.iter().filter(|v| !(hide && i(v, "hide") == Some(1))).filter_map(|v| Some((v, n(v, "lat")?, n(v, "lng")?))).collect();
     let head = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n";
     match fmt {
-        "geojson" => serde_json::to_string_pretty(&json!({"type": "FeatureCollection", "features": l.iter().map(|(v, a, o)| json!({"type": "Feature", "geometry": {"type": "Point", "coordinates": [o, a]},
-            "properties": {"name": s(v, "name"), "number": s(v, "num"), "company": s(v, "coName"), "address": s(v, "addr"), "type": s(v, "type"), "note": s(v, "note")}})).collect::<Vec<_>>()})).unwrap_or_default(),
-        "kml" => format!("{head}<kml xmlns=\"http://www.opengis.net/kml/2.2\"><Document>\n{}</Document></kml>\n", l.iter().map(|(v, a, o)| format!("  <Placemark><name>{}</name><address>{}</address><description>{}</description><Point><coordinates>{o},{a}</coordinates></Point></Placemark>\n", x(s(v, "name")), x(s(v, "addr")), x(s(v, "note")))).collect::<String>()),
-        _ => format!("{head}<gpx version=\"1.1\" creator=\"FluidMileage\" xmlns=\"http://www.topografix.com/GPX/1/1\">\n{}</gpx>\n", l.iter().map(|(v, a, o)| format!("  <wpt lat=\"{a}\" lon=\"{o}\"><name>{}</name><desc>{}</desc></wpt>\n", x(s(v, "name")), x(s(v, "note")))).collect::<String>()),
+        "geojson" => {
+            serde_json::to_string_pretty(&json!({"type": "FeatureCollection", "features": l.iter().map(|(v, a, o)| json!({"type": "Feature", "geometry": {"type": "Point", "coordinates": [o, a]},
+            "properties": {"name": s(v, "name"), "number": s(v, "num"), "company": s(v, "coName"), "address": s(v, "addr"), "type": s(v, "type"), "note": s(v, "note")}})).collect::<Vec<_>>()}))
+            .unwrap_or_default()
+        }
+        "kml" => format!(
+            "{head}<kml xmlns=\"http://www.opengis.net/kml/2.2\"><Document>\n{}</Document></kml>\n",
+            l.iter()
+                .map(|(v, a, o)| format!(
+                    "  <Placemark><name>{}</name><address>{}</address><description>{}</description><Point><coordinates>{o},{a}</coordinates></Point></Placemark>\n",
+                    x(s(v, "name")),
+                    x(s(v, "addr")),
+                    x(s(v, "note"))
+                ))
+                .collect::<String>()
+        ),
+        _ => format!(
+            "{head}<gpx version=\"1.1\" creator=\"FluidMileage\" xmlns=\"http://www.topografix.com/GPX/1/1\">\n{}</gpx>\n",
+            l.iter().map(|(v, a, o)| format!("  <wpt lat=\"{a}\" lon=\"{o}\"><name>{}</name><desc>{}</desc></wpt>\n", x(s(v, "name")), x(s(v, "note")))).collect::<String>()
+        ),
     }
 }
 
@@ -166,7 +198,13 @@ pub fn make(c: &Connection, fmt: &str, scope: &Value, title: &str) -> Res<Vec<u8
         "xml" => xml(&tb).into_bytes(),
         "txt" => {
             let line = |v: &Value| match (hide && i(v, "hide") == Some(1), s(v, "addr")) {
-                (true, _) => if s(v, "type") == "Home" { "Home".into() } else { "Private place".to_string() },
+                (true, _) => {
+                    if s(v, "type") == "Home" {
+                        "Home".into()
+                    } else {
+                        "Private place".to_string()
+                    }
+                }
                 (_, a) if a.is_empty() || a == s(v, "name") => s(v, "name").into(),
                 (_, a) => format!("{}: {a}", s(v, "name")),
             };

@@ -45,7 +45,18 @@ fn from_objects(l: Vec<Map<String, Value>>) -> Grid {
             }
         }
     }
-    let rows = l.iter().map(|o| cols.iter().map(|c| match o.get(c) { Some(Value::String(t)) => t.trim().into(), None | Some(Value::Null) => String::new(), Some(v) => v.to_string() }).collect()).collect();
+    let rows = l
+        .iter()
+        .map(|o| {
+            cols.iter()
+                .map(|c| match o.get(c) {
+                    Some(Value::String(t)) => t.trim().into(),
+                    None | Some(Value::Null) => String::new(),
+                    Some(v) => v.to_string(),
+                })
+                .collect()
+        })
+        .collect();
     Grid { cols, rows }
 }
 fn split(text: &str, d: u8) -> Vec<Vec<String>> {
@@ -139,7 +150,16 @@ fn map_xml(text: &str) -> Res<Grid> {
                 }
             }
             Event::Text(t) => buf += &t,
-            Event::GeneralRef(t) => buf += match t.as_ref() { "amp" => "&", "lt" => "<", "gt" => ">", "quot" => "\"", "apos" => "'", _ => "" },
+            Event::GeneralRef(t) => {
+                buf += match t.as_ref() {
+                    "amp" => "&",
+                    "lt" => "<",
+                    "gt" => ">",
+                    "quot" => "\"",
+                    "apos" => "'",
+                    _ => "",
+                }
+            }
             Event::CData(t) => buf += &t,
             Event::End(x) => {
                 let end = x.local_name().as_ref().to_string();
@@ -192,7 +212,11 @@ fn json_grid(text: &str) -> Res<Grid> {
         ));
     }
     let l = v.as_array().or_else(|| ["places", "sites", "drives", "trips"].iter().find_map(|k| v[*k].as_array())).map(obj).or_else(|| v.as_object().map(|o| vec![o.clone()])).unwrap_or_default();
-    if l.is_empty() { Err(BAD.into()) } else { Ok(from_objects(l)) }
+    if l.is_empty() {
+        Err(BAD.into())
+    } else {
+        Ok(from_objects(l))
+    }
 }
 fn sheet(bytes: Vec<u8>) -> Res<Vec<Vec<String>>> {
     use calamine::{open_workbook_auto_from_rs, Data, Reader};
@@ -201,12 +225,21 @@ fn sheet(bytes: Vec<u8>) -> Res<Vec<Vec<String>>> {
     let day = |v: f64| (chrono::NaiveDate::from_ymd_opt(1899, 12, 30).unwrap_or_default() + chrono::Duration::days(v.floor() as i64)).format("%Y-%m-%d").to_string();
     Ok(r.rows()
         .take(MAX_ROWS + 1)
-        .map(|r| r.iter().map(|c| match c { Data::DateTime(d) if d.as_f64() >= 1.0 => day(d.as_f64()), Data::DateTimeIso(t) => t.chars().take(10).collect(), Data::Empty | Data::Error(_) => String::new(), v => v.to_string().trim().to_string() }).collect::<Vec<_>>())
+        .map(|r| {
+            r.iter()
+                .map(|c| match c {
+                    Data::DateTime(d) if d.as_f64() >= 1.0 => day(d.as_f64()),
+                    Data::DateTimeIso(t) => t.chars().take(10).collect(),
+                    Data::Empty | Data::Error(_) => String::new(),
+                    v => v.to_string().trim().to_string(),
+                })
+                .collect::<Vec<_>>()
+        })
         .filter(|r: &Vec<String>| r.iter().any(|c| !c.is_empty()))
         .collect())
 }
 fn decode(b: Vec<u8>) -> String {
-    let wide = |b: &[u8], f: fn([u8; 2]) -> u16| String::from_utf16_lossy(&b[2..].chunks_exact(2).map(|x| f([x[0], x[1]])).collect::<Vec<_>>());
+    let wide = |b: &[u8], f: fn([u8; 2]) -> u16| String::from_utf16_lossy(&b[2..].as_chunks::<2>().0.iter().map(|x| f(*x)).collect::<Vec<_>>());
     match b.as_slice() {
         [0xff, 0xfe, ..] => wide(&b, u16::from_le_bytes),
         [0xfe, 0xff, ..] => wide(&b, u16::from_be_bytes),
@@ -236,7 +269,13 @@ fn read(a: &Value, names: Names, trips: bool) -> Res<Grid> {
         return map_xml(text);
     }
     let first = text.lines().next().unwrap_or("");
-    let d = if text.contains('\t') { b'\t' } else if first.contains(';') { b';' } else { b',' };
+    let d = if text.contains('\t') {
+        b'\t'
+    } else if first.contains(';') {
+        b';'
+    } else {
+        b','
+    };
     let g = split(text, d);
     let head = g.first().is_some_and(|r| r.len() > 1 && r.iter().any(|c| names.iter().any(|(_, l)| l.contains(&clean(c).as_str()))));
     if trips || head || d == b'\t' {
@@ -284,7 +323,10 @@ pub fn paste(c: &Connection, set: &Value, a: &Value, save: bool) -> Res<Value> {
         .iter()
         .filter_map(|(k, l)| {
             let free = |j: &usize| !used.contains(j);
-            let j = l.iter().find_map(|n| (0..g.cols.len()).filter(free).find(|j| clean(&g.cols[*j]) == *n)).or_else(|| (0..g.cols.len()).filter(free).find(|j| l.iter().any(|n| n.len() > 3 && clean(&g.cols[*j]).contains(n))))?;
+            let j = l
+                .iter()
+                .find_map(|n| (0..g.cols.len()).filter(free).find(|j| clean(&g.cols[*j]) == *n))
+                .or_else(|| (0..g.cols.len()).filter(free).find(|j| l.iter().any(|n| n.len() > 3 && clean(&g.cols[*j]).contains(n))))?;
             used.insert(j);
             Some((*k, j))
         })
@@ -292,7 +334,13 @@ pub fn paste(c: &Connection, set: &Value, a: &Value, save: bool) -> Res<Value> {
     let v = |r: &Vec<String>, k: &str| at.get(k).and_then(|j| r.get(*j)).map(|t| t.trim().to_string()).unwrap_or_default();
     let (mut show, mut n_ok, mut dup, mut seen) = (vec![], 0, 0, HashSet::new());
     let heads = g.cols.join(" ").to_lowercase();
-    let km = if heads.contains("km") || heads.contains("kilomet") { true } else if heads.contains("mile") || heads.contains("(mi") { false } else { s(set, "units") == "km" };
+    let km = if heads.contains("km") || heads.contains("kilomet") {
+        true
+    } else if heads.contains("mile") || heads.contains("(mi") {
+        false
+    } else {
+        s(set, "units") == "km"
+    };
     for r in &g.rows {
         if is_trips {
             let (from, to) = (v(r, "from"), v(r, "to"));
@@ -301,7 +349,13 @@ pub fn paste(c: &Connection, set: &Value, a: &Value, save: bool) -> Res<Value> {
             }
             let Some(day) = any_date(&v(r, "date")) else { continue };
             let mi = match parse_num(&v(r, "dist")).filter(|x| *x > 0.0 && *x < 100_000.0) {
-                Some(d) => if km { d / MI_KM } else { d },
+                Some(d) => {
+                    if km {
+                        d / MI_KM
+                    } else {
+                        d
+                    }
+                }
                 None => match n(&trips::miles_between(c, &json!({"from": from, "to": to}))?, "mi") {
                     Some(m) => m,
                     None => continue,
@@ -315,7 +369,10 @@ pub fn paste(c: &Connection, set: &Value, a: &Value, save: bool) -> Res<Value> {
                 let (x, y) = (places::place_for(c, &from, &Value::Null)?, places::place_for(c, &to, &Value::Null)?);
                 let more = json!({"purpose": v(r, "purpose"), "ticket": v(r, "ticket"), "parking": parse_num(&v(r, "parking")), "tolls": parse_num(&v(r, "tolls")), "pcur": set["cur"]});
                 let kind = trips::guess(c, x, y)?;
-                trips::insert(c, trips::New { start: to_ms(&day, &any_time(&v(r, "time")))?, dur: (mi / 27.0 * 60.0 + 3.0).round() as i64, from: x, to: y, kind, mi, src: "import", path: "", more: &more })?;
+                trips::insert(
+                    c,
+                    trips::New { start: to_ms(&day, &any_time(&v(r, "time")))?, dur: (mi / 27.0 * 60.0 + 3.0).round() as i64, from: x, to: y, kind, mi, src: "import", path: "", more: &more },
+                )?;
             }
         } else {
             let name = v(r, "name");
@@ -338,7 +395,10 @@ pub fn paste(c: &Connection, set: &Value, a: &Value, save: bool) -> Res<Value> {
             if save {
                 let ty = v(r, "type");
                 let ty = ["Client", "Job site", "Office", "Warehouse", "Supplier", "Parking", "Home", "Other"].iter().find(|x| x.eq_ignore_ascii_case(&ty)).unwrap_or(&"Other");
-                places::insert(c, &json!({"name": name, "addr": addr, "lat": ll.map(|x| x.0), "lng": ll.map(|x| x.1), "note": v(r, "note"), "coName": v(r, "coName"), "num": v(r, "num"), "type": ty}))?;
+                places::insert(
+                    c,
+                    &json!({"name": name, "addr": addr, "lat": ll.map(|x| x.0), "lng": ll.map(|x| x.1), "note": v(r, "note"), "coName": v(r, "coName"), "num": v(r, "num"), "type": ty}),
+                )?;
             }
         }
     }
@@ -360,7 +420,8 @@ mod tests {
     }
     #[test]
     fn places_from_many_shapes() {
-        let v = p("Ashdown School: 120 Orchard Avenue, Larkfield\n58 Tannery Way, Larkfield\n41.5868, -93.6250\nhttps://www.google.com/maps/@41.6001,-93.7001,15z\n58 Tannery Way, Larkfield", "places");
+        let v =
+            p("Ashdown School: 120 Orchard Avenue, Larkfield\n58 Tannery Way, Larkfield\n41.5868, -93.6250\nhttps://www.google.com/maps/@41.6001,-93.7001,15z\n58 Tannery Way, Larkfield", "places");
         assert_eq!((v["r"]["n"].as_i64(), v["r"]["dup"].as_i64()), (Some(4), Some(1)));
         assert_eq!(v["l"][0]["name"], "Ashdown School");
         assert_eq!(v["l"][3]["lat"], 41.6001);

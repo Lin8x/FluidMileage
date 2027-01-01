@@ -64,7 +64,11 @@ pub fn companies(c: &Connection) -> Res<Vec<Value>> {
 /// Three letters from a name: "Kiln Health" -> "KIL".
 pub fn code(name: &str) -> String {
     let t: String = name.chars().filter(|c| c.is_alphabetic()).take(3).flat_map(char::to_uppercase).collect();
-    if t.is_empty() { "PLC".into() } else { t }
+    if t.is_empty() {
+        "PLC".into()
+    } else {
+        t
+    }
 }
 /// Finds a company by name, or makes it with its own short code.
 pub fn company_for(c: &Connection, name: &str) -> Res<Option<i64>> {
@@ -112,7 +116,12 @@ pub fn find(c: &Connection, t: &str) -> Res<Option<i64>> {
     if t.is_empty() {
         return Ok(None);
     }
-    Ok(db::one(c, "SELECT id FROM places WHERE unknown=0 AND (name=?1 COLLATE NOCASE OR addr=?1 COLLATE NOCASE OR num=?1 COLLATE NOCASE) ORDER BY name=?1 COLLATE NOCASE DESC, visits DESC LIMIT 1", [t]).ok())
+    Ok(db::one(
+        c,
+        "SELECT id FROM places WHERE unknown=0 AND (name=?1 COLLATE NOCASE OR addr=?1 COLLATE NOCASE OR num=?1 COLLATE NOCASE) ORDER BY name=?1 COLLATE NOCASE DESC, visits DESC LIMIT 1",
+        [t],
+    )
+    .ok())
 }
 /// Finds the place, or saves a new one. `at` holds the coordinates when they are known.
 pub fn place_for(c: &Connection, t: &str, at: &Value) -> Res<i64> {

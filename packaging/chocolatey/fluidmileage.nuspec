@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2015/06/nuspec.xsd">
+  <metadata>
+    <id>fluidmileage</id>
+    <version>@VERSION@</version>
+    <title>FluidMileage</title>
+    <authors>Lin8x</authors>
+    <owners>Lin8x</owners>
+    <projectUrl>https://github.com/Lin8x/FluidMileage</projectUrl>
+    <projectSourceUrl>https://github.com/Lin8x/FluidMileage</projectSourceUrl>
+    <bugTrackerUrl>https://github.com/Lin8x/FluidMileage/issues</bugTrackerUrl>
+    <licenseUrl>https://github.com/Lin8x/FluidMileage/blob/main/LICENSE</licenseUrl>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <iconUrl>https://raw.githubusercontent.com/Lin8x/FluidMileage/main/docs/images/logo.png</iconUrl>
+    <summary>Track work miles and get paid back</summary>
+    <description>FluidMileage keeps track of the places you drive for work, the miles between them, and the money to ask back for, in any currency. Copy it, or export it to Excel and other formats. Free, open source, with no account. Your data is encrypted on your own device.</description>
+    <releaseNotes>https://github.com/Lin8x/FluidMileage/releases/tag/v@VERSION@</releaseNotes>
+    <tags>mileage miles kilometers driving expenses reimbursement</tags>
+  </metadata>
+  <files>
+    <file src="tools\**" target="tools" />
+  </files>
+</package>

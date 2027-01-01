@@ -1,0 +1,19 @@
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.installer.1.9.0.schema.json
+PackageIdentifier: Lin8x.FluidMileage
+PackageVersion: "@VERSION@"
+InstallerLocale: en-US
+Scope: user
+UpgradeBehavior: install
+ReleaseDate: "@DATE@"
+Installers:
+  - Architecture: x64
+    InstallerType: nullsoft
+    InstallerUrl: https://github.com/Lin8x/FluidMileage/releases/download/v@VERSION@/FluidMileage-windows-x64-setup.exe
+    InstallerSha256: "@SHA256U:FluidMileage-windows-x64-setup.exe@"
+  - Architecture: x64
+    InstallerType: wix
+    Scope: machine
+    InstallerUrl: https://github.com/Lin8x/FluidMileage/releases/download/v@VERSION@/FluidMileage-windows-x64.msi
+    InstallerSha256: "@SHA256U:FluidMileage-windows-x64.msi@"
+ManifestType: installer
+ManifestVersion: 1.9.0

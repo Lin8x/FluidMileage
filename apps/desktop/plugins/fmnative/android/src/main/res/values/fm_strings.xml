@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fm_channel_track">Finding drives</string>
+    <string name="fm_channel_remind">Reminders</string>
+    <string name="fm_ready">Ready for your next drive</string>
+    <string name="fm_looking">Checking if you are driving</string>
+    <string name="fm_driving">Counting this drive</string>
+    <string name="fm_no_gps">Location is off. Your drives are not being counted.</string>
+</resources>

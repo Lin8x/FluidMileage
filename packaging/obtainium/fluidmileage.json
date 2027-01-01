@@ -1,0 +1,8 @@
+{
+  "id": "io.github.lin8x.fluidmileage",
+  "url": "https://github.com/Lin8x/FluidMileage",
+  "author": "Lin8x",
+  "name": "FluidMileage",
+  "preferredApkIndex": 0,
+  "additionalSettings": "{\"includePrereleases\":false,\"fallbackToOlderReleases\":true,\"apkFilterRegEx\":\"^FluidMileage\\\\.apk$\",\"verifyLatestTag\":true}"
+}

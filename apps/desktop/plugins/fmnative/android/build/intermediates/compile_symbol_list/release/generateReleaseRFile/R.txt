@@ -1,0 +1,7 @@
+int string fm_channel_remind 0x0
+int string fm_channel_track 0x0
+int string fm_driving 0x0
+int string fm_looking 0x0
+int string fm_no_gps 0x0
+int string fm_ready 0x0
+int xml fm_update_paths 0x0

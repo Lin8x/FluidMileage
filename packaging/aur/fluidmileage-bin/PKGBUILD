@@ -1,0 +1,20 @@
+# Maintainer: Lin8x <lin8x.github@gmail.com>
+pkgname=fluidmileage-bin
+pkgver=@VERSION@
+pkgrel=1
+pkgdesc="Track work miles and get paid back"
+arch=('x86_64' 'aarch64')
+url="https://github.com/Lin8x/FluidMileage"
+license=('Apache-2.0')
+depends=('webkit2gtk-4.1' 'gtk3')
+provides=('fluidmileage')
+conflicts=('fluidmileage')
+source_x86_64=("FluidMileage-$pkgver-amd64.deb::$url/releases/download/v$pkgver/FluidMileage-linux-amd64.deb")
+source_aarch64=("FluidMileage-$pkgver-arm64.deb::$url/releases/download/v$pkgver/FluidMileage-linux-arm64.deb")
+sha256sums_x86_64=('@SHA256:FluidMileage-linux-amd64.deb@')
+sha256sums_aarch64=('@SHA256:FluidMileage-linux-arm64.deb@')
+
+package() {
+  tar -xf data.tar.* -C "$pkgdir"
+  install -Dm644 /dev/stdin "$pkgdir/usr/share/licenses/$pkgname/LICENSE" <<< "Apache-2.0: https://www.apache.org/licenses/LICENSE-2.0"
+}

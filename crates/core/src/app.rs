@@ -288,7 +288,13 @@ impl App {
         match money::rate(s(&set, "rate")) {
             Some(r) => {
                 let v = money::step(&r, &local(now_ms()).0).1;
-                let k = if r.km == (s(&set, "units") == "km") { 1.0 } else if r.km { MI_KM } else { 1.0 / MI_KM };
+                let k = if r.km == (s(&set, "units") == "km") {
+                    1.0
+                } else if r.km {
+                    MI_KM
+                } else {
+                    1.0 / MI_KM
+                };
                 let fx = money::fx_load(db::meta(&self.c, "fx").as_deref());
                 json!({"v": v, "cur": r.cur, "km": r.km, "ten": money::convert(&fx, v * k * 10.0, r.cur, s(&set, "cur"))})
             }

@@ -49,7 +49,11 @@ impl Ctx {
         Self { names: recalc::kind_names(&set), cur: s(&set, "cur").into(), k, set }
     }
     fn unit(&self) -> &str {
-        if self.k == 1.0 { "miles" } else { "km" }
+        if self.k == 1.0 {
+            "miles"
+        } else {
+            "km"
+        }
     }
     pub fn dist(&self, mi: f64) -> String {
         format!("{} {}", group(mi * self.k, 1), self.unit())
@@ -62,15 +66,27 @@ impl Ctx {
             return if s(v, &format!("{side}Type")) == "Home" { "Home" } else { "Private place" }.into();
         }
         let n = s(v, &format!("{side}Name"));
-        if n.is_empty() { "Unknown place".into() } else { n.into() }
+        if n.is_empty() {
+            "Unknown place".into()
+        } else {
+            n.into()
+        }
     }
     fn num(&self, v: &Value, side: &str) -> String {
-        if self.hidden(v, side) { String::new() } else { s(v, &format!("{side}Num")).into() }
+        if self.hidden(v, side) {
+            String::new()
+        } else {
+            s(v, &format!("{side}Num")).into()
+        }
     }
     /// A private place also keeps its company private.
     fn company(&self, v: &Value) -> String {
         let hidden = (self.hidden(v, "to") && v["toCo"] == v["co"]) || (self.hidden(v, "from") && v["fromCo"] == v["co"]);
-        if hidden { String::new() } else { s(v, "coName").into() }
+        if hidden {
+            String::new()
+        } else {
+            s(v, "coName").into()
+        }
     }
     pub fn kind(&self, k: &str) -> String {
         self.names.get(k).cloned().unwrap_or_else(|| k.into())
@@ -92,7 +108,11 @@ impl Ctx {
             "import" => "From a file",
             _ => "By hand",
         };
-        if on(v, "edited") { format!("{h}, then changed") } else { h.into() }
+        if on(v, "edited") {
+            format!("{h}, then changed")
+        } else {
+            h.into()
+        }
     }
     fn me(&self) -> Option<String> {
         let m = &self.set["me"];
@@ -109,7 +129,11 @@ impl Ctx {
     }
     fn car(&self, v: &Value) -> String {
         let m = &self.set["me"];
-        if s(v, "car") == "2" && !s(m, "c2").is_empty() { s(m, "c2").into() } else { s(m, "c1").into() }
+        if s(v, "car") == "2" && !s(m, "c2").is_empty() {
+            s(m, "c2").into()
+        } else {
+            s(m, "c1").into()
+        }
     }
     fn clock(&self, v: &Value) -> String {
         clock(s(v, "hm"), b(&self.set, "h24"))
@@ -273,7 +297,16 @@ pub fn table(c: &Connection, a: &Value) -> Res<Table> {
             .iter()
             .map(|q| {
                 let v = q[0];
-                let mut r = vec![t(x.place(v, "from")), t(x.place(v, "to")), t(x.company(v)), t(x.kind(s(v, "gk"))), t(tickets(q).join("; ")), Cell::N(q.len() as f64), t(s(v, "day")), t(s(q[q.len() - 1], "day"))];
+                let mut r = vec![
+                    t(x.place(v, "from")),
+                    t(x.place(v, "to")),
+                    t(x.company(v)),
+                    t(x.kind(s(v, "gk"))),
+                    t(tickets(q).join("; ")),
+                    Cell::N(q.len() as f64),
+                    t(s(v, "day")),
+                    t(s(q[q.len() - 1], "day")),
+                ];
                 r.extend(end(q));
                 r
             })
@@ -282,8 +315,19 @@ pub fn table(c: &Connection, a: &Value) -> Res<Table> {
         l.iter()
             .map(|v| {
                 let mut r = vec![
-                    t(s(v, "num")), t(s(v, "day")), t(x.clock(v)), Cell::N(f(v, "dur")), t(x.place(v, "from")), t(x.num(v, "from")), t(x.place(v, "to")), t(x.num(v, "to")), t(x.company(v)),
-                    t(x.kind(s(v, "gk"))), t(s(v, "purpose")), t(s(v, "ticket")), t(x.how(v)),
+                    t(s(v, "num")),
+                    t(s(v, "day")),
+                    t(x.clock(v)),
+                    Cell::N(f(v, "dur")),
+                    t(x.place(v, "from")),
+                    t(x.num(v, "from")),
+                    t(x.place(v, "to")),
+                    t(x.num(v, "to")),
+                    t(x.company(v)),
+                    t(x.kind(s(v, "gk"))),
+                    t(s(v, "purpose")),
+                    t(s(v, "ticket")),
+                    t(x.how(v)),
                 ];
                 r.extend(end(&[v]));
                 r

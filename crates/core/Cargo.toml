@@ -1,6 +1,8 @@
 [package]
 name = "fluidmileage-core"
 description = "FluidMileage core: encrypted storage, drives, places, totals, files"
+rust-version.workspace = true
+repository.workspace = true
 version.workspace = true
 edition.workspace = true
 license.workspace = true

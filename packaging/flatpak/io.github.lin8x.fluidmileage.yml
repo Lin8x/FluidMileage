@@ -1,0 +1,43 @@
+# Flatpak manifest. Repackages the official .deb (same binary as every other Linux channel),
+# so the Flatpak and the GPG-verified release are byte-identical.
+id: io.github.lin8x.fluidmileage
+runtime: org.gnome.Platform
+runtime-version: "48"
+sdk: org.gnome.Sdk
+command: fluidmileage
+finish-args:
+  - --share=ipc
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --device=dri
+  - --share=network
+  # Reminders, and the password store that holds the key to your data.
+  - --talk-name=org.freedesktop.Notifications
+  - --talk-name=org.freedesktop.secrets
+modules:
+  - name: fluidmileage
+    buildsystem: simple
+    sources:
+      - type: file
+        dest-filename: fluidmileage.deb
+        only-arches: [x86_64]
+        url: https://github.com/Lin8x/FluidMileage/releases/download/v@VERSION@/FluidMileage-linux-amd64.deb
+        sha256: "@SHA256:FluidMileage-linux-amd64.deb@"
+      - type: file
+        dest-filename: fluidmileage.deb
+        only-arches: [aarch64]
+        url: https://github.com/Lin8x/FluidMileage/releases/download/v@VERSION@/FluidMileage-linux-arm64.deb
+        sha256: "@SHA256:FluidMileage-linux-arm64.deb@"
+      - type: file
+        path: ../linux/io.github.lin8x.fluidmileage.desktop
+      - type: file
+        path: ../linux/io.github.lin8x.fluidmileage.metainfo.xml
+      - type: dir
+        path: ../linux/icons
+        dest: icons
+    build-commands:
+      - ar x fluidmileage.deb && tar -xf data.tar.*
+      - install -Dm755 usr/bin/fluidmileage /app/bin/fluidmileage
+      - install -Dm644 io.github.lin8x.fluidmileage.desktop /app/share/applications/io.github.lin8x.fluidmileage.desktop
+      - install -Dm644 io.github.lin8x.fluidmileage.metainfo.xml /app/share/metainfo/io.github.lin8x.fluidmileage.metainfo.xml
+      - mkdir -p /app/share/icons && cp -R icons/hicolor /app/share/icons/

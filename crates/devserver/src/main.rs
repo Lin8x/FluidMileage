@@ -2,7 +2,7 @@
 //! Each page load can use its own empty database by sending a different `db` name.
 
 use fluidmileage_core::App;
-use std::{collections::HashMap, io::Read, path::Path};
+use std::{collections::HashMap, path::Path};
 use tiny_http::{Header, Method, Response, Server};
 
 fn main() {

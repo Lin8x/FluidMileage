@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.lin8x.fluidmileage</id>
+  <name>FluidMileage</name>
+  <summary>Track work miles and get paid back</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>Apache-2.0</project_license>
+  <developer id="io.github.lin8x">
+    <name>Lin8x</name>
+  </developer>
+  <update_contact>lin8x.github@gmail.com</update_contact>
+  <description>
+    <p>FluidMileage keeps track of the places you drive for work, the miles between them, and the
+    money to ask back for, in any currency. Copy it, or export it to Excel and other formats.
+    Free, open source, with no account. Your data is encrypted on your own device.</p>
+    <ul>
+      <li>See each day's stops, the miles between them, and what counts</li>
+      <li>Different places, rates and expenses for each company you drive for</li>
+      <li>Parking, tolls and other costs, in many currencies, in miles or kilometers</li>
+      <li>Copy a day, or export it to Excel, CSV, OpenDocument and other formats</li>
+      <li>Reminders to send your miles, by day, week, month or your own pattern</li>
+      <li>Move everything between your phone and computer with a backup file</li>
+      <li>No account and no tracking of you by us</li>
+    </ul>
+  </description>
+  <launchable type="desktop-id">io.github.lin8x.fluidmileage.desktop</launchable>
+  <url type="homepage">https://github.com/Lin8x/FluidMileage</url>
+  <url type="bugtracker">https://github.com/Lin8x/FluidMileage/issues</url>
+  <url type="vcs-browser">https://github.com/Lin8x/FluidMileage</url>
+  <screenshots>
+    <screenshot type="default">
+      <caption>A day of work driving (sample data)</caption>
+      <image>https://raw.githubusercontent.com/Lin8x/FluidMileage/main/docs/images/screenshot-days.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>Totals for the last 30 days (sample data)</caption>
+      <image>https://raw.githubusercontent.com/Lin8x/FluidMileage/main/docs/images/screenshot-totals.png</image>
+    </screenshot>
+  </screenshots>
+  <content_rating type="oars-1.1"/>
+  <categories>
+    <category>Office</category>
+  </categories>
+  <supports>
+    <control>pointing</control>
+    <control>keyboard</control>
+    <control>touch</control>
+  </supports>
+  <releases>
+    <release version="@VERSION@" date="@DATE@"/>
+  </releases>
+</component>

@@ -124,7 +124,7 @@ pub fn set_meta(c: &Connection, k: &str, v: &str) -> Res<()> {
 /// Runs a query and returns each row as a JSON object named after its columns.
 pub fn rows<P: Params>(c: &Connection, sql: &str, p: P) -> Res<Vec<Value>> {
     let mut q = c.prepare_cached(sql).map_err(e)?;
-    let names: Vec<String> = q.column_names().into_iter().map(String::from).collect();
+    let names: Vec<String> = q.column_names().map(String::from).collect();
     let mut r = q.query(p).map_err(e)?;
     let mut out = vec![];
     while let Some(row) = r.next().map_err(e)? {

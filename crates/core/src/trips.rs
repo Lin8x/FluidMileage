@@ -20,7 +20,11 @@ pub fn get(c: &Connection, id: i64) -> Res<Value> {
 }
 /// The drive just before this one on the same day, when it ended where this one began.
 fn before(c: &Connection, t: &Value) -> Res<Option<Value>> {
-    let p = db::row(c, "SELECT id,num,start,dur,pfrom,pto,mi,gps,parking,tolls,pcur,ticket,purpose,path,sent FROM trips WHERE day=? AND start<? ORDER BY start DESC LIMIT 1", params![s(t, "day"), i(t, "start")])?;
+    let p = db::row(
+        c,
+        "SELECT id,num,start,dur,pfrom,pto,mi,gps,parking,tolls,pcur,ticket,purpose,path,sent FROM trips WHERE day=? AND start<? ORDER BY start DESC LIMIT 1",
+        params![s(t, "day"), i(t, "start")],
+    )?;
     Ok(p.filter(|p| p["pto"] == t["pfrom"]))
 }
 pub fn next_num(c: &Connection) -> Res<String> {
@@ -126,7 +130,11 @@ pub fn insert(c: &Connection, t: New) -> Res<i64> {
 }
 
 fn units(set: &Value) -> (f64, &'static str) {
-    if s(set, "units") == "km" { (MI_KM, "km") } else { (1.0, "miles") }
+    if s(set, "units") == "km" {
+        (MI_KM, "km")
+    } else {
+        (1.0, "miles")
+    }
 }
 /// Saves the drive form. Miles arrive in the person's own unit. Returns the days that changed.
 pub fn save(c: &Connection, set: &Value, a: &Value) -> Res<(String, String)> {
@@ -163,7 +171,13 @@ pub fn save(c: &Connection, set: &Value, a: &Value) -> Res<(String, String)> {
     }
     let (old_mi, gps) = (n(&t, "mi").unwrap_or(0.0), n(&t, "gps").unwrap_or(0.0));
     let same = |m: f64| (round(m * k, 1) - typed).abs() < 0.04;
-    let mi = if same(old_mi) { old_mi } else if same(gps) { gps } else { typed / k };
+    let mi = if same(old_mi) {
+        old_mi
+    } else if same(gps) {
+        gps
+    } else {
+        typed / k
+    };
     let mut h: Vec<Value> = t["hist"].as_array().cloned().unwrap_or_default();
     let mut w = |what: &str, x: &str, y: &str| {
         if x != y {
@@ -223,7 +237,23 @@ pub fn join(c: &Connection, set: &Value, id: i64) -> Res<String> {
     c.execute("DELETE FROM trips WHERE id=?", [i(&p, "id")]).map_err(e)?;
     c.execute(
         "UPDATE trips SET start=?,day=?,hm=?,dow=?,dur=?,pfrom=?,mi=?,gps=?,parking=?,tolls=?,ticket=?,purpose=?,edited=1,hist=?,path=? WHERE id=?",
-        params![ps, s(&p, "day"), s(&p, "hm"), local(ps).2, (ts - ps) / 60_000 + i(&t, "dur").unwrap_or(0), i(&p, "pfrom"), f(&t, "mi") + f(&p, "mi"), f(&t, "gps") + f(&p, "gps"), cost("parking"), cost("tolls"), pick("ticket"), pick("purpose"), Value::Array(h).to_string(), path, id],
+        params![
+            ps,
+            s(&p, "day"),
+            s(&p, "hm"),
+            local(ps).2,
+            (ts - ps) / 60_000 + i(&t, "dur").unwrap_or(0),
+            i(&p, "pfrom"),
+            f(&t, "mi") + f(&p, "mi"),
+            f(&t, "gps") + f(&p, "gps"),
+            cost("parking"),
+            cost("tolls"),
+            pick("ticket"),
+            pick("purpose"),
+            Value::Array(h).to_string(),
+            path,
+            id
+        ],
     )
     .map_err(e)?;
     Ok(s(&p, "day").to_string())

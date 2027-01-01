@@ -63,7 +63,10 @@ export async function check() {
   S.due = [...(ring && !android ? ["main"] : []), ...due];
   if (ring && !android) tell(t("Time to send your miles"), t("{n} drives are waiting.", { n: num(u.n) }));
   localStorage.setItem(SEEN, JSON.stringify({ ...seen, next: main, rang: ring ? prev : seen.rang }));
-  if (android) await shell("remind_at", { at: main, title: t("Time to send your miles"), text: t("Open FluidMileage and tap Copy it all."), daily: r.often === "day" });
+  // The phone rings by itself, so it gets the next year's worth in case the app stays closed.
+  const at: number[] = [];
+  for (let n = main; n && at.length < 60; n = next(r, new Date(n))) at.push(n);
+  if (android) await shell("remind_at", { at, title: t("Time to send your miles"), text: t("Open FluidMileage and tap Copy it all."), daily: r.often === "day" });
 }
 export function dismiss(k: string) {
   const seen = JSON.parse(localStorage.getItem(SEEN) ?? "{}");

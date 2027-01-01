@@ -37,9 +37,39 @@ pub const FX_BUILT_IN_DAY: &str = "2026-12-31";
 pub fn fx_built_in() -> Fx {
     // approximate, per US dollar
     let usd = [
-        ("USD", 1.0), ("EUR", 0.86), ("GBP", 0.75), ("CAD", 1.38), ("AUD", 1.51), ("NZD", 1.71), ("CHF", 0.8), ("JPY", 152.0), ("CNY", 7.1), ("INR", 88.0), ("MXN", 18.4),
-        ("BRL", 5.4), ("SEK", 9.5), ("NOK", 10.1), ("DKK", 6.4), ("PLN", 3.65), ("CZK", 21.0), ("HUF", 336.0), ("RON", 4.4), ("TRY", 42.0), ("ZAR", 17.4), ("NGN", 1460.0),
-        ("KES", 129.0), ("AED", 3.67), ("SAR", 3.75), ("ILS", 3.3), ("SGD", 1.29), ("HKD", 7.8), ("KRW", 1410.0), ("THB", 32.5), ("PHP", 58.0), ("IDR", 16600.0), ("MYR", 4.2),
+        ("USD", 1.0),
+        ("EUR", 0.86),
+        ("GBP", 0.75),
+        ("CAD", 1.38),
+        ("AUD", 1.51),
+        ("NZD", 1.71),
+        ("CHF", 0.8),
+        ("JPY", 152.0),
+        ("CNY", 7.1),
+        ("INR", 88.0),
+        ("MXN", 18.4),
+        ("BRL", 5.4),
+        ("SEK", 9.5),
+        ("NOK", 10.1),
+        ("DKK", 6.4),
+        ("PLN", 3.65),
+        ("CZK", 21.0),
+        ("HUF", 336.0),
+        ("RON", 4.4),
+        ("TRY", 42.0),
+        ("ZAR", 17.4),
+        ("NGN", 1460.0),
+        ("KES", 129.0),
+        ("AED", 3.67),
+        ("SAR", 3.75),
+        ("ILS", 3.3),
+        ("SGD", 1.29),
+        ("HKD", 7.8),
+        ("KRW", 1410.0),
+        ("THB", 32.5),
+        ("PHP", 58.0),
+        ("IDR", 16600.0),
+        ("MYR", 4.2),
     ];
     usd.iter().map(|(c, v)| (c.to_string(), v / 0.86)).collect()
 }
@@ -85,7 +115,18 @@ pub fn convert(fx: &Fx, amt: f64, from: &str, to: &str) -> Option<f64> {
 /// "$1,234.50". Currencies without cents have none.
 pub fn cash(v: f64, cur: &str) -> String {
     let sym = match cur {
-        "USD" => "$", "EUR" => "\u{20ac}", "GBP" => "\u{a3}", "JPY" => "\u{a5}", "CAD" => "CA$", "AUD" => "A$", "NZD" => "NZ$", "MXN" => "MX$", "INR" => "\u{20b9}", "KRW" => "\u{20a9}", "BRL" => "R$", "ILS" => "\u{20aa}",
+        "USD" => "$",
+        "EUR" => "\u{20ac}",
+        "GBP" => "\u{a3}",
+        "JPY" => "\u{a5}",
+        "CAD" => "CA$",
+        "AUD" => "A$",
+        "NZD" => "NZ$",
+        "MXN" => "MX$",
+        "INR" => "\u{20b9}",
+        "KRW" => "\u{20a9}",
+        "BRL" => "R$",
+        "ILS" => "\u{20aa}",
         _ => "",
     };
     let d = if matches!(cur, "JPY" | "KRW" | "VND" | "CLP" | "ISK" | "UGX" | "XAF" | "XOF" | "PYG" | "RWF") { 0 } else { 2 };

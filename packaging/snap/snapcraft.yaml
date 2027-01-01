@@ -1,0 +1,41 @@
+name: fluidmileage
+title: FluidMileage
+base: core24
+version: "@VERSION@"
+summary: Track work miles and get paid back
+description: |
+  FluidMileage keeps track of the places you drive for work, the miles between them, and the
+  money to ask back for, in any currency. Copy it, or export it to Excel and other formats.
+  Free, open source, with no account. Your data is encrypted on your own device.
+license: Apache-2.0
+website: https://github.com/Lin8x/FluidMileage
+contact: lin8x.github@gmail.com
+icon: apps/desktop/src-tauri/icons/128x128@2x.png
+grade: stable
+confinement: strict
+platforms:
+  amd64:
+  arm64:
+
+apps:
+  fluidmileage:
+    command: usr/bin/fluidmileage
+    desktop: usr/share/applications/io.github.lin8x.fluidmileage.desktop
+    extensions: [gnome]
+    plugs: [network, desktop, desktop-legacy, wayland, x11, opengl, password-manager-service]
+
+parts:
+  fluidmileage:
+    plugin: dump
+    source:
+      - on amd64: https://github.com/Lin8x/FluidMileage/releases/download/v@VERSION@/FluidMileage-linux-amd64.deb
+      - on arm64: https://github.com/Lin8x/FluidMileage/releases/download/v@VERSION@/FluidMileage-linux-arm64.deb
+    source-type: deb
+    override-prime: |
+      craftctl default
+      mkdir -p usr/share/applications
+      sed 's|^Icon=.*|Icon=${SNAP}/meta/gui/icon.png|' $CRAFT_PROJECT_DIR/packaging/linux/io.github.lin8x.fluidmileage.desktop \
+        > usr/share/applications/io.github.lin8x.fluidmileage.desktop
+    stage-packages:
+      - libwebkit2gtk-4.1-0
+      - libayatana-appindicator3-1

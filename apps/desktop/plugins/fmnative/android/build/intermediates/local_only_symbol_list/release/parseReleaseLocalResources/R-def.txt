@@ -1,0 +1,9 @@
+R_DEF: Internal format may change without notice
+local
+string fm_channel_remind
+string fm_channel_track
+string fm_driving
+string fm_looking
+string fm_no_gps
+string fm_ready
+xml fm_update_paths

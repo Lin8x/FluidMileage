@@ -1,0 +1,9 @@
+io.github.lin8x.fluidmileage.fmnative-pngs-0 /home/user/FluidMileage/apps/desktop/plugins/fmnative/android/build/generated/res/pngs/release
+io.github.lin8x.fluidmileage.fmnative-updated_navigation_xml-1 /home/user/FluidMileage/apps/desktop/plugins/fmnative/android/build/generated/updated_navigation_xml/release
+io.github.lin8x.fluidmileage.fmnative-mergeReleaseResources-2 /home/user/FluidMileage/apps/desktop/plugins/fmnative/android/build/intermediates/incremental/release/mergeReleaseResources/merged.dir
+io.github.lin8x.fluidmileage.fmnative-mergeReleaseResources-3 /home/user/FluidMileage/apps/desktop/plugins/fmnative/android/build/intermediates/incremental/release/mergeReleaseResources/stripped.dir
+io.github.lin8x.fluidmileage.fmnative-release-4 /home/user/FluidMileage/apps/desktop/plugins/fmnative/android/build/intermediates/merged_res/release/mergeReleaseResources
+io.github.lin8x.fluidmileage.fmnative-release-5 /home/user/FluidMileage/apps/desktop/plugins/fmnative/android/build/intermediates/packaged_res/release/packageReleaseResources
+io.github.lin8x.fluidmileage.fmnative-main-6 /home/user/FluidMileage/apps/desktop/plugins/fmnative/android/src/main/res
+io.github.lin8x.fluidmileage.fmnative-release-7 /home/user/FluidMileage/apps/desktop/plugins/fmnative/android/src/release/res
+gradleHome-0 /root/.gradle

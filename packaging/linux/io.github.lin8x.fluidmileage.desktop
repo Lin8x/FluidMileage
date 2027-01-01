@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=FluidMileage
+GenericName=Mileage tracker
+Comment=Track work miles and get paid back
+Exec=fluidmileage
+Icon=io.github.lin8x.fluidmileage
+Terminal=false
+Categories=Office;
+Keywords=mileage;miles;kilometers;driving;trips;expenses;reimbursement;parking;tolls;
+StartupWMClass=FluidMileage

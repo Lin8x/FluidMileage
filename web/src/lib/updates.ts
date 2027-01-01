@@ -10,7 +10,7 @@ export const savePrefs = (p: Partial<Prefs>) => localStorage.setItem(KEY, JSON.s
 
 export async function check(): Promise<Update> {
   savePrefs({ last: Date.now() });
-  const u = await shell<Update>("update_check", { channel: "stable" });
+  const u = await shell<Update>("update_check");
   S.update = u.available ? u.version ?? "" : "";
   return u;
 }
@@ -22,5 +22,5 @@ export async function maybe() {
 export async function install(onProgress: (pct: number) => void) {
   const { listen } = await import("@tauri-apps/api/event");
   const off = await listen<number>("update-progress", (e) => onProgress(e.payload));
-  try { await shell("update_install", { channel: "stable" }); } finally { off(); }
+  try { await shell("update_install"); } finally { off(); }
 }

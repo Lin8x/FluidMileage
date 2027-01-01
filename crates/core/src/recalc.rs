@@ -112,8 +112,22 @@ pub fn run(c: &Connection, days: Option<(&str, &str)>) -> Res<()> {
         let r = q
             .query_map([&a, &z], |r| {
                 Ok(T {
-                    id: r.get(0)?, day: r.get(1)?, hm: r.get(2)?, dow: r.get(3)?, kind: r.get(4)?, off: r.get(5)?, okh: r.get(6)?, auto: r.get(7)?, mi: r.get(8)?, paid: r.get(9)?,
-                    pcur: r.get(10)?, ft: r.get(11)?, skip: r.get(12)?, cof: r.get(13)?, cot: r.get(14)?, old: (r.get(15)?, r.get(16)?, r.get(17)?, r.get(18)?, r.get(19)?),
+                    id: r.get(0)?,
+                    day: r.get(1)?,
+                    hm: r.get(2)?,
+                    dow: r.get(3)?,
+                    kind: r.get(4)?,
+                    off: r.get(5)?,
+                    okh: r.get(6)?,
+                    auto: r.get(7)?,
+                    mi: r.get(8)?,
+                    paid: r.get(9)?,
+                    pcur: r.get(10)?,
+                    ft: r.get(11)?,
+                    skip: r.get(12)?,
+                    cof: r.get(13)?,
+                    cot: r.get(14)?,
+                    old: (r.get(15)?, r.get(16)?, r.get(17)?, r.get(18)?, r.get(19)?),
                 })
             })
             .map_err(e)?
