@@ -85,9 +85,14 @@ try {
   ok(Math.abs(mi - 2.24) < 0.35, `its miles are right (${mi}, should be about 2.24)`);
   await sleep(1500); shot("drive");
   console.log("      " + (await text()).replace(/\n+/g, " | ").slice(0, 300) + " " + day);
-  // A reminder a few seconds from now must ring with the app closed.
-  await shell("remind_at", { at: [Date.now() + 15000], title: "Time to send your miles", text: "Test", daily: false });
+  // A reminder must ring with the app closed. Android may ring it some minutes late, so move the clock two hours on.
   adb("shell", "input", "keyevent", "KEYCODE_HOME");
+  await sleep(1500);
+  await shell("remind_at", { at: [Date.now() + 60000], title: "Time to send your miles", text: "Test", daily: false });
+  ok(adb("shell", "dumpsys", "alarm").includes(`${APP}/`), "the reminder is set");
+  ws.close();
+  adb("root"); await sleep(3000); adb("wait-for-device");
+  adb("shell", "date", `@${Math.floor(Date.now() / 1000) + 7200}`);
   await until("a reminder rings with the app closed", () => note().includes("Time to send your miles"), 120);
   adb("shell", "am", "force-stop", APP);
   await start();
