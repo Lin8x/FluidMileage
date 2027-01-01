@@ -1,0 +1,26 @@
+{
+    "version": "0.1.0",
+    "description": "Track work miles and get paid back",
+    "homepage": "https://github.com/Lin8x/FluidMileage",
+    "license": "Apache-2.0",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/Lin8x/FluidMileage/releases/download/v0.1.0/FluidMileage-windows-x64-portable.zip",
+            "hash": "a22c091b4b930f7f4851e3d32ad2680e92d503d3420d790bb5e83573f9059240"
+        }
+    },
+    "pre_install": "Remove-Item \"$dir\\portable.txt\" -ErrorAction SilentlyContinue",
+    "bin": [["FluidMileage.exe", "fluidmileage"]],
+    "shortcuts": [["FluidMileage.exe", "FluidMileage"]],
+    "checkver": "github",
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/Lin8x/FluidMileage/releases/download/v$version/FluidMileage-windows-x64-portable.zip"
+            }
+        },
+        "hash": {
+            "url": "https://github.com/Lin8x/FluidMileage/releases/download/v$version/SHA256SUMS"
+        }
+    }
+}
