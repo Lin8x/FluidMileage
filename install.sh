@@ -87,8 +87,10 @@ else
   command -v gpg >/dev/null 2>&1 || die "gpg is needed to verify the download (install gnupg, or pass --insecure-skip-signature)"
   export GNUPGHOME="$tmp/gnupg"
   mkdir -m 700 "$GNUPGHOME"
-  curl -fsSL "https://keys.openpgp.org/vks/v1/by-fingerprint/$FINGERPRINT" -o "$tmp/key.asc" \
-    || curl -fsSL "https://raw.githubusercontent.com/$REPO/main/docs/release-key.asc" -o "$tmp/key.asc"
+  # The fingerprint above decides, not the place. The repository comes first because keys.openpgp.org
+  # leaves the name off until the maintainer confirms the email, and gpg refuses a key with no name.
+  curl -fsSL "https://raw.githubusercontent.com/$REPO/main/docs/release-key.asc" -o "$tmp/key.asc" \
+    || curl -fsSL "https://keys.openpgp.org/vks/v1/by-fingerprint/$FINGERPRINT" -o "$tmp/key.asc"
   gpg --batch --quiet --import "$tmp/key.asc" 2>/dev/null
   gpg --batch --with-colons --fingerprint 2>/dev/null | grep -q "^fpr:::::::::$FINGERPRINT:" || die "The downloaded key doesn't match the release fingerprint"
   gpg --batch --status-fd 1 --verify "$tmp/SHA256SUMS.asc" "$tmp/SHA256SUMS" 2>/dev/null | grep -q "VALIDSIG $FINGERPRINT" \
@@ -104,6 +106,7 @@ got="$(sha256sum "$tmp/$asset" | cut -d' ' -f1)"
 say "Checksum OK."
 
 tar -xzf "$tmp/$asset" -C "$tmp"
+mkdir -p "$data_home"   # a brand-new account may not have it yet
 rm -rf "$app_dir.new"
 mv "$tmp/FluidMileage" "$app_dir.new"
 rm -rf "$app_dir" && mv "$app_dir.new" "$app_dir"

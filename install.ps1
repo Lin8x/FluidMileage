@@ -77,8 +77,9 @@ try {
     $env:GNUPGHOME = Join-Path $tmp "gnupg"
     New-Item -ItemType Directory $env:GNUPGHOME | Out-Null
     $key = Join-Path $tmp "key.asc"
-    try { Invoke-WebRequest "https://keys.openpgp.org/vks/v1/by-fingerprint/$Fingerprint" -OutFile $key -UseBasicParsing }
-    catch { Invoke-WebRequest "https://raw.githubusercontent.com/$Repo/main/docs/release-key.asc" -OutFile $key -UseBasicParsing }
+    # The repository first: keys.openpgp.org leaves the name off until the email is confirmed, and gpg refuses that.
+    try { Invoke-WebRequest "https://raw.githubusercontent.com/$Repo/main/docs/release-key.asc" -OutFile $key -UseBasicParsing }
+    catch { Invoke-WebRequest "https://keys.openpgp.org/vks/v1/by-fingerprint/$Fingerprint" -OutFile $key -UseBasicParsing }
     & $gpg --batch --quiet --import $key 2>$null
     $fprs = & $gpg --batch --with-colons --fingerprint 2>$null
     if (-not ($fprs | Select-String -SimpleMatch "fpr:::::::::$Fingerprint`:")) { throw "The downloaded key doesn't match the release fingerprint." }
