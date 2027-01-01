@@ -92,6 +92,7 @@ try {
   ok(adb("shell", "dumpsys", "alarm").includes(`${APP}/`), "the reminder is set");
   ws.close();
   adb("root"); await sleep(3000); adb("wait-for-device");
+  adb("shell", "settings", "put", "global", "auto_time", "0");
   adb("shell", "date", `@${Math.floor(Date.now() / 1000) + 7200}`);
   await until("a reminder rings with the app closed", () => note().includes("Time to send your miles"), 120);
   adb("shell", "am", "force-stop", APP);
@@ -105,6 +106,6 @@ try {
   process.exit(0);
 } catch (e) {
   console.log("FAIL  " + (e.stack ?? e));
-  try { shot("fail"); writeFileSync(`${OUT}/logcat.txt`, adb("logcat", "-d")); console.log(adb("logcat", "-d", "-b", "crash").slice(-4000)); console.log(note().slice(0, 1500)); } catch { /* the emulator is gone */ }
+  try { shot("fail"); writeFileSync(`${OUT}/logcat.txt`, adb("logcat", "-d")); console.log(adb("shell", "date"), adb("shell", "dumpsys", "alarm").split("\n").filter((x) => x.includes(APP)).slice(0, 12).join("\n")); console.log(adb("logcat", "-d", "-b", "crash").slice(-4000)); console.log(note().slice(0, 1500)); } catch { /* the emulator is gone */ }
   process.exit(1);
 }
