@@ -25,7 +25,7 @@ CREATE TABLE trips(
   why TEXT NOT NULL DEFAULT '', gk TEXT NOT NULL DEFAULT '', pay REAL NOT NULL DEFAULT 0, cost REAL NOT NULL DEFAULT 0, co INTEGER);
 CREATE INDEX trips_start ON trips(start);
 CREATE INDEX trips_day ON trips(day, why, mi);
-CREATE INDEX trips_from ON trips(pfrom);
+CREATE INDEX trips_pair ON trips(pfrom, pto, start);
 CREATE INDEX trips_to ON trips(pto);
 CREATE TABLE costs(id INTEGER PRIMARY KEY, day TEXT NOT NULL, cat TEXT NOT NULL, amt REAL NOT NULL, cur TEXT NOT NULL, note TEXT NOT NULL DEFAULT '');
 CREATE INDEX costs_day ON costs(day);

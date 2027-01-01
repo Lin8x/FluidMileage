@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FluidMileage mockup</title>
+<meta name="claude:search" content="A clickable mockup of FluidMileage, a free and open source mileage tracker, redone to be very simple. Three pages: your days with a dial and a timeline you can go back through, your totals with a map, and your places. Animated setup, plain words, big buttons. Sample data only.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="mk" role="region" aria-label="Mockup controls, not part of the app">
+  <span>Mockup</span><button id="mkTour">Replay setup</button><button id="mkToggle" aria-expanded="false" aria-controls="mkBody">Try other sizes</button>
+  <div id="mkBody" hidden>
+    <label>Screen <select id="mkSize"></select></label>
+    <label>Drives <select id="mkData"><option value="none">None yet</option><option value="few" selected>A normal amount</option><option value="lots">20,000</option></select></label>
+    <label>Colors <select id="mkTheme"><option value="system">Same as computer</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
+    <label>Text <select id="mkText"><option value="1">100%</option><option value="1.3">130%</option><option value="2">200%</option></select></label>
+    <label>Right now <select id="mkState"><option value="ok">Day is done</option><option value="live">Driving now</option><option value="new">Stopped somewhere new</option><option value="noloc">Location is off</option><option value="offline">No internet</option></select></label>
+  </div>
+</div>
+<div id="stage"><div id="frame"><div id="app"></div></div></div>
+<script src="icons.js"></script>
+<script src="data.js"></script>
+<script src="files.js"></script>
+<script src="geo.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

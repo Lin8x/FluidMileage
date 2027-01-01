@@ -1,0 +1,13 @@
+{
+  "name": "app-icons",
+  "title": "FluidMileage app icon concepts",
+  "artifact": "https://claude.ai/artifact/NVK7gjE7SDH7MQdHEzv5Fa",
+  "status": "approved",
+  "approved": "2026-12-31",
+  "version": "",
+  "commit": "",
+  "sources": [],
+  "choice": { "number": 3, "id": "gauge", "name": "Dial" },
+  "notes": ["Dan picked number 3, the Dial, on 2026-12-31 (\"I like the dial\"). The other concepts and the color versions stay as alternate icons."],
+  "superseded_by": null
+}

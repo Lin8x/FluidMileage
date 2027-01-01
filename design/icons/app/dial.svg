@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <defs><linearGradient id="ring" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffffff"/><stop offset="1" stop-color="#c3c9d2"/></linearGradient><linearGradient id="face" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#20242b"/><stop offset="1" stop-color="#343a45"/></linearGradient><linearGradient id="needle" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffa35c"/><stop offset="1" stop-color="#f0500f"/></linearGradient><linearGradient id="hub" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffffff"/><stop offset="1" stop-color="#b9c0ca"/></linearGradient><filter id="drop" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="20" stdDeviation="18" flood-color="#07122b" flood-opacity=".34"/></filter><filter id="drop-small" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="9" stdDeviation="8" flood-color="#07122b" flood-opacity=".3"/></filter></defs>
+  <g id="dial" filter="url(#drop)"><circle cx="512" cy="512" r="298" fill="url(#ring)"/><circle cx="512" cy="512" r="262" fill="url(#face)"/></g>
+  <g id="ticks"><path d="M512 288v50" transform="rotate(-125 512 512)" stroke="#fff" stroke-width="20" stroke-linecap="round"/>
+    <path d="M512 288v30" transform="rotate(-100 512 512)" stroke="#fff" stroke-width="13" stroke-linecap="round"/>
+    <path d="M512 288v30" transform="rotate(-75 512 512)" stroke="#fff" stroke-width="13" stroke-linecap="round"/>
+    <path d="M512 288v30" transform="rotate(-50 512 512)" stroke="#fff" stroke-width="13" stroke-linecap="round"/>
+    <path d="M512 288v30" transform="rotate(-25 512 512)" stroke="#fff" stroke-width="13" stroke-linecap="round"/>
+    <path d="M512 288v50" transform="rotate(0 512 512)" stroke="#fff" stroke-width="20" stroke-linecap="round"/>
+    <path d="M512 288v30" transform="rotate(25 512 512)" stroke="#fff" stroke-width="13" stroke-linecap="round"/>
+    <path d="M512 288v30" transform="rotate(50 512 512)" stroke="#fff" stroke-width="13" stroke-linecap="round"/>
+    <path d="M512 288v30" transform="rotate(75 512 512)" stroke="#ff7a2b" stroke-width="13" stroke-linecap="round"/>
+    <path d="M512 288v30" transform="rotate(100 512 512)" stroke="#ff7a2b" stroke-width="13" stroke-linecap="round"/>
+    <path d="M512 288v50" transform="rotate(125 512 512)" stroke="#ff7a2b" stroke-width="20" stroke-linecap="round"/></g>
+  <g id="pointer" filter="url(#drop-small)"><path d="M494 536L662 356L540 552Z" fill="url(#needle)" stroke="#f0500f" stroke-width="10" stroke-linejoin="round"/><circle cx="512" cy="540" r="46" fill="url(#hub)"/></g>
+</svg>

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FluidMileage mockup</title>
+<meta name="claude:search" content="A clickable mockup of FluidMileage, a free and open source mileage, site and expense tracker for companies. Click through live drive tracking, a day timeline, trips, saved sites with paste-in import and export, parking costs, money-back reports, team approvals and settings, at any screen size. Road-sign blue panels and a sample town map, plus twelve app icon concepts. Sample data only.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="mk" role="region" aria-label="Mockup controls, not part of the app">
+  <b>Mockup</b><button id="mkToggle" aria-expanded="false" aria-controls="mkBody">Controls</button>
+  <div id="mkBody">
+    <label>Screen <select id="mkSize"></select></label>
+    <label>Data <select id="mkData"><option value="none">None</option><option value="few" selected>A few</option><option value="lots">Lots (20,000 drives)</option></select></label>
+    <label>Role <select id="mkRole"><option value="driver">Driver</option><option value="manager" selected>Manager</option></select></label>
+    <label>State <select id="mkState"><option value="ok">Normal</option><option value="loading">Loading</option><option value="offline">Offline</option><option value="noloc">Location off</option><option value="error">Error</option></select></label>
+    <label>Look <select id="mkTheme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
+    <label>Text <select id="mkText"><option value="1">100%</option><option value="1.3">130%</option><option value="2">200%</option></select></label>
+    <button id="mkIcons">Choose an icon</button><button id="mkTour">First-run setup</button>
+  </div>
+</div>
+<div id="stage"><div id="frame"><div id="app"><p style="padding:24px">Loading the FluidMileage mockup…</p></div></div><span id="dims" aria-hidden="true"></span></div>
+<script src="icons.js"></script>
+<script src="data.js"></script>
+<script src="files.js"></script>
+<script src="core.js"></script>
+<script src="views.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

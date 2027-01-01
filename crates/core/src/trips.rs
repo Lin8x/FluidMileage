@@ -76,11 +76,12 @@ pub fn miles_between(c: &Connection, a: &Value) -> Res<Value> {
         Ok((id, n(&p, "lat").zip(n(&p, "lng")), p))
     };
     let (f, t) = (side("from", "fromAt")?, side("to", "toAt")?);
-    let mut o = json!({"mi": null, "how": null, "from": f.2, "to": t.2});
+    let mut o = json!({"mi": null, "how": null, "kind": null, "from": f.2, "to": t.2});
     if let (Some(x), Some(y)) = (f.0, t.0) {
         if x == y {
             return Ok(o);
         }
+        o["kind"] = json!(guess(c, x, y)?);
         if let Ok(mi) = db::one::<f64, _>(c, "SELECT mi FROM trips WHERE (pfrom=?1 AND pto=?2) OR (pfrom=?2 AND pto=?1) ORDER BY src='auto' DESC, pfrom=?1 DESC, start DESC LIMIT 1", [x, y]) {
             o["mi"] = json!(mi);
             o["how"] = json!("past");

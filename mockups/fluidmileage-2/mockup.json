@@ -1,0 +1,18 @@
+{
+  "artifact": "https://claude.ai/artifact/NffHoVBgLbNVCk8uHsuSnD",
+  "status": "approved",
+  "approved": "2027-01-01",
+  "version": 5,
+  "commit": null,
+  "sources": [
+    "index.html",
+    "styles.css",
+    "icons.js",
+    "data.js",
+    "files.js",
+    "geo.js",
+    "app.js"
+  ],
+  "notes": "Days, Totals, Places and Settings for someone who is not good with computers. The day sums itself up and exports in one tap. Home and work asked in setup; each direction counts or not. Money is off unless asked for. Companies own places; places, drives and tickets have numbers. Parking is off until turned on. Made-up data; the map and exchange rates are samples. Icon: Dial. FluidMileage-real-location.html is built by build-live.py: open it in a browser to use the device's real location and real address search (Photon demo server, trial use only).",
+  "superseded_by": null
+}

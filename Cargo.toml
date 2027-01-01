@@ -25,3 +25,11 @@ strip = true
 [profile.dev.package."*"]
 opt-level = 1
 debug = false
+
+# For scripts/bench.sh: as fast as a release, quicker to build.
+[profile.quick]
+inherits = "release"
+opt-level = 2
+lto = false
+codegen-units = 16
+strip = false

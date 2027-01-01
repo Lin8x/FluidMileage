@@ -1,0 +1,19 @@
+{
+ "artifact": "https://claude.ai/artifact/NffHoVBgLbNVCk8uHsuSnD",
+ "status": "superseded",
+ "approved": null,
+ "version": 1,
+ "commit": null,
+ "sources": [
+  "index.html",
+  "styles.css",
+  "icons.js",
+  "data.js",
+  "files.js",
+  "core.js",
+  "views.js",
+  "app.js"
+ ],
+ "notes": "Whole-app mockup: overview, timeline, trips, sites, expenses, money back, team, settings, setup. Made-up data. Exchange rates and the map are samples. Icon: Dial.",
+ "superseded_by": "fluidmileage-2"
+}
