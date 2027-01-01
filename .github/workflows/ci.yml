@@ -46,7 +46,6 @@ jobs:
 
   desktop:
     name: Desktop (${{ matrix.name }})
-    needs: lint-test
     strategy:
       fail-fast: false
       matrix:
@@ -70,7 +69,6 @@ jobs:
 
   android:
     name: Android
-    needs: lint-test
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
@@ -93,7 +91,6 @@ jobs:
 
   android-try:
     name: Try the Android app on an emulator (Android ${{ matrix.api }})
-    needs: lint-test
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     strategy:
