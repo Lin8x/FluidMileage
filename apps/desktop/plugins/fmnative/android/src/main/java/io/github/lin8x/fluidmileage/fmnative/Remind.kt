@@ -27,7 +27,7 @@ object Remind {
         val p = prefs(c)
         if (!p.getBoolean("daily", false) || TrackService.droveToday(c)) {
             TrackService.channel(c, "remind", R.string.fm_channel_remind, NotificationManager.IMPORTANCE_DEFAULT)
-            val n = NotificationCompat.Builder(c, "remind").setSmallIcon(TrackService.icon(c)).setContentTitle(p.getString("title", "")).setContentText(p.getString("text", ""))
+            val n = NotificationCompat.Builder(c, "remind").setSmallIcon(TrackService.icon()).setContentTitle(p.getString("title", "")).setContentText(p.getString("text", ""))
                 .setAutoCancel(true).setContentIntent(TrackService.opener(c)).build()
             (c.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager).notify(2, n)
         }

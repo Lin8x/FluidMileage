@@ -14,8 +14,11 @@ case "$(uname -s)" in
     else xvfb-run -a node scripts/test-desktop.mjs "$app" "$(command -v WebKitWebDriver)"; fi ;;
   MINGW* | MSYS* | CYGWIN*)
     app="${1:-target/release/fluidmileage.exe}"
-    # GitHub's computers have the driver, but sometimes one version behind the web view.
-    node scripts/test-desktop.mjs "$app" "${EDGEWEBDRIVER:+$EDGEWEBDRIVER\\msedgedriver.exe}" ;;
+    # The driver must be the same version as the web view that Windows gives to apps.
+    v="$(ls "/c/Program Files (x86)/Microsoft/EdgeWebView/Application" | grep -E '^[0-9.]+$' | sort -V | tail -1)"
+    d="target/edgedriver-$v"
+    [ -f "$d/msedgedriver.exe" ] || { mkdir -p "$d"; curl -fsSL "https://msedgedriver.microsoft.com/$v/edgedriver_win64.zip" -o "$d/d.zip"; (cd "$d" && 7z x -y d.zip >/dev/null); }
+    node scripts/test-desktop.mjs "$app" "$(cygpath -w "$PWD/$d/msedgedriver.exe")" ;;
   *) die "Not available here" ;;
 esac
 say "The app works"

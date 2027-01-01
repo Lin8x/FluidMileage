@@ -162,7 +162,7 @@ class TrackService : Service(), LocationListener {
     private fun note(): Notification {
         channel(this, TRACK, R.string.fm_channel_track, NotificationManager.IMPORTANCE_LOW)
         val text = if (!on(lm)) R.string.fm_no_gps else when (mode) { Mode.DRIVE -> R.string.fm_driving; Mode.LOOK -> R.string.fm_looking; Mode.WAIT -> R.string.fm_ready }
-        return NotificationCompat.Builder(this, TRACK).setSmallIcon(icon(this)).setContentTitle(getString(text)).setOngoing(true).setShowWhen(false).setSilent(true)
+        return NotificationCompat.Builder(this, TRACK).setSmallIcon(icon()).setContentTitle(getString(text)).setOngoing(true).setShowWhen(false).setSilent(true)
             .setForegroundServiceBehavior(NotificationCompat.FOREGROUND_SERVICE_DEFERRED).setContentIntent(opener(this)).build()
     }
     private fun show() { (getSystemService(NOTIFICATION_SERVICE) as NotificationManager).notify(ID, note()) }
@@ -185,7 +185,7 @@ class TrackService : Service(), LocationListener {
             if (wanted(c) && fine(c)) try { ContextCompat.startForegroundService(c, Intent(c, TrackService::class.java).putExtra("look", look)) } catch (_: Exception) { /* not allowed from the background right now */ }
         }
         fun stop(c: Context) { c.stopService(Intent(c, TrackService::class.java)) }
-        fun icon(c: Context) = c.resources.getIdentifier("ic_stat_dial", "drawable", c.packageName).takeIf { it != 0 } ?: android.R.drawable.ic_menu_mylocation
+        fun icon() = R.drawable.ic_stat_dial
         fun opener(c: Context): PendingIntent? = c.packageManager.getLaunchIntentForPackage(c.packageName)?.let { PendingIntent.getActivity(c, 0, it, PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT) }
         fun channel(c: Context, id: String, name: Int, level: Int) { (c.getSystemService(NOTIFICATION_SERVICE) as NotificationManager).createNotificationChannel(NotificationChannel(id, c.getString(name), level)) }
     }

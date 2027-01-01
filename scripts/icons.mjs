@@ -174,7 +174,7 @@ const adaptive = `<?xml version="1.0" encoding="utf-8"?>
 put(`${AND}/mipmap-anydpi-v26/ic_launcher.xml`, adaptive);
 put(`${AND}/mipmap-anydpi-v26/ic_launcher_round.xml`, adaptive);
 // The small picture in the status bar while tracking.
-for (const [d, k] of [["mdpi", 1], ["hdpi", 1.5], ["xhdpi", 2], ["xxhdpi", 3], ["xxxhdpi", 4]]) await png(`${AND}/drawable-${d}/ic_stat_dial.png`, mono(24 * k, "#ffffff", 640));
+for (const [d, k] of [["mdpi", 1], ["hdpi", 1.5], ["xhdpi", 2], ["xxhdpi", 3], ["xxxhdpi", 4]]) await png(`apps/desktop/plugins/fmnative/android/src/main/res/drawable-${d}/ic_stat_dial.png`, mono(24 * k, "#ffffff", 640));
 
 // ---- stores, README, social ----
 const LINE = "Free mileage log for work";
