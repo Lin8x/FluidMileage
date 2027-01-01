@@ -22,7 +22,7 @@ jobs:
     name: Lint and test
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: ./.github/actions/setup
         with: { desktop-deps: "true" }
       - run: scripts/lint.sh
@@ -33,9 +33,9 @@ jobs:
     name: Dependency audit
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - run: cargo install --locked cargo-audit && cargo audit
-      - uses: pnpm/action-setup@v4
+      - uses: pnpm/action-setup@v6
         with: { package_json_file: web/package.json }
       - run: pnpm --dir web audit --prod --audit-level high
 
@@ -51,7 +51,7 @@ jobs:
           - { name: windows-x64, os: windows-2022 }
     runs-on: ${{ matrix.os }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: ./.github/actions/setup
         with:
           desktop-deps: "true"
@@ -60,7 +60,7 @@ jobs:
       - name: Try the built app
         shell: bash
         run: scripts/test-desktop.sh
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with: { name: "desktop-${{ matrix.name }}", path: dist/, retention-days: 7 }
 
   android:
@@ -68,7 +68,7 @@ jobs:
     needs: lint-test
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: ./.github/actions/setup
         with: { android: "true" }
       - name: Throwaway keystore, so the release signing path is tested too
@@ -83,5 +83,5 @@ jobs:
         run: |
           apksigner="$(ls -d "$ANDROID_HOME"/build-tools/*/apksigner | sort -V | tail -1)"
           "$apksigner" verify dist/FluidMileage.apk
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with: { name: android, path: dist/FluidMileage.apk, retention-days: 7 }
