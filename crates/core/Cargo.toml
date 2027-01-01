@@ -1,0 +1,23 @@
+[package]
+name = "fluidmileage-core"
+description = "FluidMileage core: encrypted storage, drives, places, totals, files"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+# SQLCipher: the whole database file is encrypted (AES-256). Its own OpenSSL is compiled in.
+rusqlite = { version = "0.44", features = ["bundled-sqlcipher-vendored-openssl"] }
+chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
+base64 = "0.22"
+csv = "1"
+quick-xml = "0.43"
+calamine = { version = "0.41", default-features = false }
+rust_xlsxwriter = { version = "0.109", default-features = false }
+zip = { version = "9", default-features = false, features = ["deflate"] }
+
+[dev-dependencies]
+tempfile = "3"

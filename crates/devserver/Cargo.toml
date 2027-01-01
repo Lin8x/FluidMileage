@@ -1,0 +1,12 @@
+[package]
+name = "fluidmileage-devserver"
+description = "Runs the FluidMileage core behind a local port, for working on the screens and for browser tests. Never shipped."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+fluidmileage-core.workspace = true
+serde_json.workspace = true
+tiny_http = "0.12"
