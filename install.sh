@@ -10,7 +10,7 @@
 set -eu
 
 REPO="Lin8x/FluidMileage"
-FINGERPRINT="PENDING-KEY-GENERATION"   # filled in by scripts/make-signing-keys.sh
+FINGERPRINT="37579A97DCC58B6E0DFC3CEFDD375E4FA60BB18B"   # filled in by scripts/make-signing-keys.sh
 APP_ID="io.github.lin8x.fluidmileage"
 
 version=""

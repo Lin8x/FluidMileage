@@ -18,7 +18,7 @@ $ErrorActionPreference = "Stop"
 $ProgressPreference = "SilentlyContinue"
 
 $Repo = "Lin8x/FluidMileage"
-$Fingerprint = "PENDING-KEY-GENERATION"   # filled in by scripts/make-signing-keys.sh
+$Fingerprint = "37579A97DCC58B6E0DFC3CEFDD375E4FA60BB18B"   # filled in by scripts/make-signing-keys.sh
 $AppId = "io.github.lin8x.fluidmileage"
 $AppDir = Join-Path $env:LOCALAPPDATA "FluidMileage"
 $UserData = Join-Path $env:APPDATA $AppId

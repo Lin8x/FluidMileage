@@ -6,7 +6,7 @@ Please report privately, never in a public issue:
 
 * **GitHub:** [Report a vulnerability](https://github.com/Lin8x/FluidMileage/security/advisories/new) (preferred), or
 * **Email:** lin8x.github@gmail.com. Encrypt with the release key if you like
-  (fingerprint `PENDING-KEY-GENERATION-PRETTY`, [docs/release-key.asc](docs/release-key.asc)).
+  (fingerprint `3757 9A97 DCC5 8B6E 0DFC 3CEF DD37 5E4F A60B B18B`, [docs/release-key.asc](docs/release-key.asc)).
 
 Include what you found, how to reproduce it, and the version (Settings > About and updates).
 You'll get a reply within 7 days. Fixes for serious issues ship as soon as they're ready, with a

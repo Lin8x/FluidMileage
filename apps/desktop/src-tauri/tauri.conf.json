@@ -99,7 +99,7 @@
   },
   "plugins": {
     "updater": {
-      "pubkey": "PENDING-KEY-GENERATION",
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDMxM0RCQUQxNEEzNDQ4RDAKUldUUVNEUkswYm85TVdCazhrL2cvenZKTkNZZkpQa0RkbHFqdEN6bi9JQjZKNHA0OEk1akROaHMK",
       "endpoints": [
         "https://github.com/Lin8x/FluidMileage/releases/latest/download/latest.json"
       ],

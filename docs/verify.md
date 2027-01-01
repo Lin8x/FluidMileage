@@ -9,7 +9,7 @@ file from somewhere other than the [releases page](https://github.com/Lin8x/Flui
 |---|---|
 | Name | FluidMileage Releases &lt;lin8x.github@gmail.com&gt; |
 | Type | OpenPGP, Ed25519 |
-| Fingerprint | `PENDING-KEY-GENERATION-PRETTY` |
+| Fingerprint | `3757 9A97 DCC5 8B6E 0DFC 3CEF DD37 5E4F A60B B18B` |
 | Where to get it | [`docs/release-key.asc`](release-key.asc) in this repository, or [keys.openpgp.org](https://keys.openpgp.org/search?q=lin8x.github%40gmail.com) |
 
 The same fingerprint is shown in the app under **Settings > About and updates**. If the three places don't
@@ -46,7 +46,7 @@ $want = (Select-String "FluidMileage-windows-x64-setup.exe" SHA256SUMS).Line.Spl
 The APK signing certificate's SHA-256 is:
 
 ```
-PENDING-KEY-GENERATION-APK
+c9471ed0e6b77ed17a41a6a9780ff5a39a042cee53abf64007c0a2268f4e1474
 ```
 
 Check it with `apksigner verify --print-certs FluidMileage.apk`, or let
